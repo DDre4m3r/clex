@@ -5,6 +5,7 @@ metadata = { crux = { app_id = "dev.ddre4m.clex" } }
 
 [workspace.package]
 description = "Encrypted peer-to-peer clipboard and file synchronization over the local network"
+repository = "https://github.com/DDre4m3r/clex"
 license = "MIT"
 readme = "README.md"
 rust-version = "1.93"
