@@ -3,6 +3,7 @@ name = "clex-sync"
 version = "0.1.0"
 edition = "2024"
 description.workspace = true
+repository.workspace = true
 license.workspace = true
 readme.workspace = true
 rust-version.workspace = true

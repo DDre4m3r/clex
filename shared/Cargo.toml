@@ -3,6 +3,7 @@ name = "clex-core"
 version = "0.1.0"
 edition = "2024"
 description = "Clipboard synchronization state machine for Clex"
+repository.workspace = true
 license.workspace = true
 readme.workspace = true
 rust-version.workspace = true
