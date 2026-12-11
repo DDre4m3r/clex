@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="390" viewBox="0 0 1200 390"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Clex synchronization pipeline and security architecture</title>
+  <desc id="desc">Four-stage pipeline: Source and Concealed guard, Crux deterministic core with 5 MiB routing threshold, signed ephemeral X25519 + ChaCha20-Poly1305 encryption, and native desktop clipboard or file offer notifications.</desc>
+
+  <rect width="1200" height="390" rx="22" fill="#0B0F17"/>
+  <rect x="1.5" y="1.5" width="1197" height="387" rx="20.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="48" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800">How Clex Processes Every Clipboard Event</text>
+  <text x="1156" y="48" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600">Fail-closed privacy  →  Crux core  →  Per-transfer E2EE</text>
+
+  <!-- Stage 1: Privacy Guard -->
+  <g id="stage-1" transform="translate(44 76)">
+    <rect x="0" y="0" width="260" height="270" rx="14" fill="#131B2E" stroke="#334155" stroke-width="1.5"/>
+    <rect x="18" y="18" width="118" height="28" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+    <text x="77" y="37" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">1. GUARD</text>
+
+    <text x="18" y="76" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Source &amp; Secret Filter</text>
+    <text x="18" y="108" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">Checks frontmost app</text>
+    <text x="18" y="132" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">or owning PID before</text>
+    <text x="18" y="156" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">reading clipboard data.</text>
+
+    <rect x="16" y="180" width="228" height="72" rx="8" fill="#0B0F17" stroke="#1E293B" stroke-width="1"/>
+    <text x="28" y="207" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600">• Concealed skipped</text>
+    <text x="28" y="235" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">• App rule fail-closed</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 308 211 L 326 211" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 321 205 L 329 211 L 321 217" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 2: Crux State Machine -->
+  <g id="stage-2" transform="translate(332 76)">
+    <rect x="0" y="0" width="260" height="270" rx="14" fill="#131B2E" stroke="#334155" stroke-width="1.5"/>
+    <rect x="18" y="18" width="150" height="28" rx="6" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="93" y="37" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">2. CRUX CORE</text>
+
+    <text x="18" y="76" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">5 MiB Routing Split</text>
+    <text x="18" y="108" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">SHA-256 deduplication</text>
+    <text x="18" y="132" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">prevents echo loops and</text>
+    <text x="18" y="156" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">routes by payload type.</text>
+
+    <rect x="16" y="180" width="228" height="72" rx="8" fill="#0B0F17" stroke="#1E293B" stroke-width="1"/>
+    <text x="28" y="207" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600">&lt; 5 MiB → SyncInline</text>
+    <text x="28" y="235" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">≥ 5 MiB → FileOffer</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 596 211 L 614 211" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 609 205 L 617 211 L 609 217" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 3: Ephemeral E2EE -->
+  <g id="stage-3" transform="translate(620 76)">
+    <rect x="0" y="0" width="260" height="270" rx="14" fill="#131B2E" stroke="#334155" stroke-width="1.5"/>
+    <rect x="18" y="18" width="160" height="28" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+    <text x="98" y="37" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">3. CRYPTO P2P</text>
+
+    <text x="18" y="76" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Forward-Secret Stream</text>
+    <text x="18" y="108" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">Every transfer negotiates</text>
+    <text x="18" y="132" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">fresh ephemeral X25519</text>
+    <text x="18" y="156" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">keys signed by Ed25519.</text>
+
+    <rect x="16" y="180" width="228" height="72" rx="8" fill="#0B0F17" stroke="#1E293B" stroke-width="1"/>
+    <text x="28" y="207" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600">• HKDF-BLAKE3 keys</text>
+    <text x="28" y="235" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">• ChaCha20 64 KiB</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 884 211 L 902 211" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 897 205 L 905 211 L 897 217" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 4: Recipient Delivery -->
+  <g id="stage-4" transform="translate(908 76)">
+    <rect x="0" y="0" width="248" height="270" rx="14" fill="#131B2E" stroke="#334155" stroke-width="1.5"/>
+    <rect x="18" y="18" width="142" height="28" rx="6" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="89" y="37" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">4. DELIVERY</text>
+
+    <text x="18" y="76" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">Instant or Verified</text>
+    <text x="18" y="108" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">Inline content updates</text>
+    <text x="18" y="132" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">clipboard silently; files</text>
+    <text x="18" y="156" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17.5">prompt before streaming.</text>
+
+    <rect x="16" y="180" width="216" height="72" rx="8" fill="#0B0F17" stroke="#1E293B" stroke-width="1"/>
+    <text x="28" y="207" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600">• Temp-file staging</text>
+    <text x="28" y="235" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">• Full SHA-256 check</text>
+  </g>
+</svg>
