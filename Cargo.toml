@@ -4,6 +4,7 @@ resolver = "3"
 metadata = { crux = { app_id = "dev.ddre4m.clex" } }
 
 [workspace.package]
+description = "Encrypted peer-to-peer clipboard and file synchronization over the local network"
 license = "MIT"
 readme = "README.md"
 rust-version = "1.93"

@@ -2,7 +2,7 @@
 name = "clex-sync"
 version = "0.1.0"
 edition = "2024"
-description = "Encrypted peer-to-peer clipboard and file synchronization over the local network"
+description.workspace = true
 license.workspace = true
 readme.workspace = true
 rust-version.workspace = true
