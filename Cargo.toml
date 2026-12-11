@@ -1,0 +1,4 @@
+[workspace]
+members = ["clex", "shared"]
+resolver = "3"
+metadata = { crux = { app_id = "dev.ddre4m.clex" } }
