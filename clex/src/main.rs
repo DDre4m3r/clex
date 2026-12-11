@@ -19,6 +19,7 @@ use tokio::net::TcpListener;
 use zeroize::Zeroizing;
 
 #[derive(Parser)]
+#[command(name = "clex", about, version)]
 struct Cli {
     #[command(subcommand)]
     command: Command,

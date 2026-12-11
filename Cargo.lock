@@ -333,7 +333,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
-name = "clex"
+name = "clex-core"
+version = "0.1.0"
+dependencies = [
+ "crux_core",
+ "serde",
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "clex-sync"
 version = "0.1.0"
 dependencies = [
  "ashpd",
@@ -342,6 +351,7 @@ dependencies = [
  "block2",
  "chacha20poly1305",
  "clap",
+ "clex-core",
  "clipboard-rs",
  "crux_core",
  "directories",
@@ -368,7 +378,6 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "shared",
  "shlex",
  "tempfile",
  "tokio",
@@ -538,8 +547,9 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
 name = "crux_core"
-version = "0.21.0"
-source = "git+https://github.com/redbadger/crux?branch=master#51161f434f49fdc136265fa2429cf7f740cbfdcc"
+version = "0.20.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "488100da60c1b29000fb4de03b8da5318cfd51a9f15021823c034f97074276ba"
 dependencies = [
  "anyhow",
  "bincode",
@@ -555,8 +565,9 @@ dependencies = [
 
 [[package]]
 name = "crux_macros"
-version = "0.11.0"
-source = "git+https://github.com/redbadger/crux?branch=master#51161f434f49fdc136265fa2429cf7f740cbfdcc"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "98e4708c9175417f5b89fdd200e1b7da19d1f732de2c8d6a87f6fe3bbb8872b6"
 dependencies = [
  "darling",
  "heck",
@@ -2347,9 +2358,9 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
 name = "serde"
-version = "1.0.229"
+version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -2357,22 +2368,22 @@ dependencies = [
 
 [[package]]
 name = "serde_core"
-version = "1.0.229"
+version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
 dependencies = [
  "serde_derive",
 ]
 
 [[package]]
 name = "serde_derive"
-version = "1.0.229"
+version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -2419,15 +2430,6 @@ dependencies = [
  "cfg-if",
  "cpufeatures 0.3.2",
  "digest 0.11.3",
-]
-
-[[package]]
-name = "shared"
-version = "0.1.0"
-dependencies = [
- "crux_core",
- "serde",
- "sha2 0.10.9",
 ]
 
 [[package]]

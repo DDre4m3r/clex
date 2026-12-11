@@ -1,9 +1,14 @@
 [package]
-name = "shared"
+name = "clex-core"
 version = "0.1.0"
 edition = "2024"
+description = "Clipboard synchronization state machine for Clex"
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+include = ["/src/**", "/LICENSE"]
 
 [dependencies]
-crux_core = { git = "https://github.com/redbadger/crux", branch = "master" }
+crux_core.workspace = true
 serde = { version = "1", features = ["derive"] }
 sha2 = "0.10"

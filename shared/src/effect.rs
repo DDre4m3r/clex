@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crux_core::{OperationKind, capability::Operation, macros::effect, operation};
+use crux_core::{capability::Operation, macros::effect};
 
 use crate::{ContentHash, FileOffer, InlineContent, PeerId, TransferKey, TransferSource};
 
@@ -49,7 +49,4 @@ pub enum ShellOperation {
 
 impl Operation for ShellOperation {
     type Output = ();
-    const KIND: Option<OperationKind> = Some(OperationKind::Notify);
 }
-
-impl operation::Notify for ShellOperation {}
